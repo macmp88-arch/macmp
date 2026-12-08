@@ -3,29 +3,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { aiPosts } from '../../data/aiPosts';
 import Newsletter from '../../components/Newsletter.astro';
 import Recommendation from '../../components/Recommendation.astro';
-
-const title = 'Mac 本地 AI 教程 · MacMP';
-const description = '用 Apple Silicon Mac 本地部署大模型：Ollama、OpenClaw、模型推荐与硬件选购指南。';
+const title = 'Mac 本地 AI 教程：Ollama、OpenClaw 与 MLX · MacMP';
+const description = 'Apple Silicon Mac 本地 AI 指南：模型部署、Ollama、OpenClaw、RAG、隐私与硬件配置。';
 ---
 <BaseLayout title={title} description={description} path="/ai-local">
-  <div class="container" style="padding-top:40px">
-    <h1 style="font-size:34px;margin:0 0 8px">本地 AI · 用 Mac 跑大模型</h1>
-    <p style="color:var(--ink-2);margin:0 0 24px;max-width:640px">
-      M 系列芯片的 Mac 是本地部署大模型的热门选择。这里从零开始，教你在 Mac 上跑通本地 AI。
-    </p>
-
+  <div class="container" style="padding-top:42px">
+    <p class="cat">LOCAL AI · APPLE SILICON</p>
+    <h1 style="font-size:clamp(32px,5vw,46px);margin:8px 0 12px">Mac 本地 AI · 把模型跑在自己的电脑上</h1>
+    <p style="color:var(--ink-2);max-width:720px;font-size:17px;margin:0 0 24px">从 Ollama 入门，到 OpenClaw 智能体、RAG 知识库和 MLX 推理优化。了解本地部署的能力边界、隐私风险与硬件取舍。</p>
+    <p style="margin-bottom:28px"><a href="/ai/">← 返回 AI 教程中心</a>　·　<a href="/ai/#online">在线 AI 工具教程 →</a></p>
     <div class="grid">
       {aiPosts.map((post) => (
-        <article class="card">
-          <span class="cat">{post.tags.join(' · ')}</span>
-          <h3><a href={`/ai-local/${post.slug}/`}>{post.title}</a></h3>
-          <p>{post.summary}</p>
-          <div class="meta"><span>{post.date}</span><span class="badge green">教程</span></div>
-        </article>
+        <article class="card"><span class="cat">{post.tags.join(' · ')}</span><h3><a href={`/ai-local/${post.slug}/`}>{post.title}</a></h3><p>{post.summary}</p><div class="meta"><span>{post.date}</span><span class="badge green">本地 AI</span></div></article>
       ))}
     </div>
-
-    <Recommendation />
-    <Newsletter />
+    <div style="margin-top:36px"><Recommendation /><Newsletter /></div>
   </div>
 </BaseLayout>

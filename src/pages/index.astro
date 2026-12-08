@@ -15,7 +15,7 @@ const categories = [
   { zh: '系统', en: 'System', href: '/software/?type=系统' },
   { zh: '开发', en: 'Developer', href: '/software/?type=开发' },
   { zh: '工具', en: 'Utilities', href: '/software/?type=工具' },
-  { zh: '教程', en: 'Tutorials', href: '/ai-local/' },
+  { zh: 'AI 教程', en: 'AI Guides', href: '/ai/' },
 ];
 
 const ownApps = apps.filter((app) => app.isOwnApp);
@@ -101,6 +101,28 @@ const memberEnabled = import.meta.env.PUBLIC_MEMBER_ENABLED === 'true';
       {categories.map((c) => <a href={c.href}><span>{c.zh}</span><small>{c.en}</small><em>→</em></a>)}
       <a href="/sound-effects/"><span>免费音效</span><small>SFX & Music</small><em>→</em></a>
       <a href="/gold/"><span>黄金行情</span><small>Gold & Macro</small><em>→</em></a>
+    </div>
+  </section>
+
+  <!-- AI 教程中心 -->
+  <section class="section container">
+    <div class="section-head">
+      <div><h2><span class="zh">AI 工具与实战教程</span><span class="en">AI Tools & Practical Guides</span></h2><p class="meta">在线 AI 与 Mac 本地 AI，覆盖研究、写作、办公、编程和本地部署。</p></div>
+      <a href="/ai/"><span class="zh">进入 AI 教程中心 →</span><span class="en">Explore AI guides →</span></a>
+    </div>
+    <div class="asset-grid">
+      <a class="asset-card" href="/ai/#online">
+        <span class="asset-tag">ONLINE AI</span>
+        <strong><span class="zh">在线 AI 工具</span><span class="en">Online AI Tools</span></strong>
+        <span class="asset-desc"><span class="zh">ChatGPT、Claude、Gemini 等工具的使用技巧、资料研究、提示词与效率工作流。</span><span class="en">ChatGPT, Claude and Gemini workflows for research, writing, office work and coding.</span></span>
+        <span class="asset-go"><span class="zh">查看在线 AI 教程 →</span><span class="en">Explore online AI →</span></span>
+      </a>
+      <a class="asset-card" href="/ai-local/">
+        <span class="asset-tag">LOCAL AI · MAC</span>
+        <strong><span class="zh">Mac 本地 AI</span><span class="en">Mac Local AI</span></strong>
+        <span class="asset-desc"><span class="zh">Ollama、OpenClaw、MLX、本地知识库、模型部署与 Apple Silicon 配置建议。</span><span class="en">Ollama, OpenClaw, MLX, local RAG and Apple Silicon setup.</span></span>
+        <span class="asset-go"><span class="zh">查看本地 AI 教程 →</span><span class="en">Explore local AI →</span></span>
+      </a>
     </div>
   </section>
 

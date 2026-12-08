@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { onlineAiPosts } from '../../data/onlineAiPosts';
+import Newsletter from '../../components/Newsletter.astro';
+import Recommendation from '../../components/Recommendation.astro';
+const title = 'AI 教程中心：在线 AI 与 Mac 本地 AI · MacMP';
+const description = 'ChatGPT、Claude、Gemini 在线 AI 工具实战，以及 Ollama、OpenClaw、MLX 等 Mac 本地 AI 部署教程。';
+---
+<BaseLayout title={title} description={description} path="/ai">
+  <div class="container" style="padding-top:42px">
+    <p class="cat">MACMP · AI KNOW-HOW</p>
+    <h1 style="font-size:clamp(32px,5vw,48px);margin:8px 0 12px">AI 工具与实战教程</h1>
+    <p style="color:var(--ink-2);max-width:720px;font-size:17px;margin:0 0 28px">从在线 AI 到 Mac 本地模型，围绕真实工作场景，提供可复用的工具选择、操作步骤和效率工作流。</p>
+    <div class="grid" style="margin-bottom:36px">
+      <a class="card" href="#online"><span class="cat">ONLINE AI</span><h2>在线 AI 工具</h2><p>ChatGPT、Claude、Gemini：研究、写作、办公、编程与提示词工作流。</p><strong>浏览在线 AI 教程 →</strong></a>
+      <a class="card" href="/ai-local/"><span class="cat">LOCAL AI · MAC</span><h2>Mac 本地 AI</h2><p>Ollama、OpenClaw、MLX、本地知识库和 Apple Silicon 硬件配置。</p><strong>浏览本地 AI 教程 →</strong></a>
+    </div>
+    <section id="online">
+      <div class="section-head"><h2>在线 AI · 工具与工作流</h2><span class="meta">{onlineAiPosts.length} 篇教程</span></div>
+      <div class="grid">
+        {onlineAiPosts.map((post) => (
+          <article class="card"><span class="cat">{post.tags.join(' · ')}</span><h3><a href={`/ai/${post.slug}/`}>{post.title}</a></h3><p>{post.summary}</p><div class="meta"><span>{post.date}</span><span>{post.readTime}</span></div></article>
+        ))}
+      </div>
+    </section>
+    <div style="margin-top:36px"><Recommendation /><Newsletter /></div>
+  </div>
+</BaseLayout>

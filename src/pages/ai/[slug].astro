@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+import Recommendation from '../../components/Recommendation.astro';
+import { onlineAiPosts } from '../../data/onlineAiPosts';
+import type { OnlineAiPost } from '../../data/onlineAiPosts';
+export function getStaticPaths() {
+  return onlineAiPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+interface Props { post: OnlineAiPost; }
+const { post } = Astro.props;
+---
+<BaseLayout title={`${post.title} · MacMP`} description={post.summary} path={`/ai/${post.slug}`}>
+  <div class="container">
+    <article class="article">
+      <span class="cat">{post.tags.join(' · ')}</span>
+      <h1>{post.title}</h1>
+      <div class="meta">{post.date} · 阅读约 {post.readTime} · MacMP AI 教程</div>
+      <p style="font-size:17px">{post.summary}</p>
+      {post.sections.map((section) => (
+        <section><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}
+        </section>
+      ))}
+      <aside class="affiliate-box">
+        <h3>官方资料与延伸阅读</h3>
+        <ul>{post.officialLinks.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>)}</ul>
+        <p class="meta">说明：AI 产品功能、模型、套餐和地区可用性会变化。本文以标注日期为参考，实际使用请以官方页面和账号界面为准。</p>
+      </aside>
+      <p><a href="/ai/">← 返回 AI 教程中心</a></p>
+    </article>
+    <Recommendation /><Comments />
+  </div>
+</BaseLayout>
